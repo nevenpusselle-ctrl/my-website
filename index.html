@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CyberQuest | Tech & Web Quiz for Kids</title>
+    <link rel="stylesheet" href="main.css">
+</head>
+<body>
+
+    <header class="site-header">
+        <h1>🚀 CyberQuest Tech Quiz</h1>
+        <p>Test your computer, internet, and coding knowledge!</p>
+    </header>
+
+    <main class="quiz-wrapper">
+        <div id="quiz"></div>
+    </main>
+
+    <footer class="site-footer">
+        <p>Stage 5 Computing Technology • Interactive Web Quiz</p>
+    </footer>
+
+    <script>
+        let pos = 0;
+        let correct = 0;
+        let timer;
+        let timeLeft = 15;
+
+        // 8 Engaging Questions tailored for younger students
+        let questions = [
+            {
+                question: "Which web browser was created first, way back in 1989?",
+                a: "Mosaic",
+                b: "Nexus",
+                c: "Netscape Navigator",
+                answer: "B"
+            },
+            {
+                question: "Who invented the World Wide Web?",
+                a: "Mark Zuckerberg",
+                b: "Vint Cerf",
+                c: "Sir Tim Berners-Lee",
+                answer: "C"
+            },
+            {
+                question: "Where do websites and files actually live on the Internet?",
+                a: "On one giant supercomputer owned by Google",
+                b: "Inside your computer's monitor",
+                c: "On many individual computers around the world called servers",
+                answer: "C"
+            },
+            {
+                question: "What does HTML stand for?",
+                a: "Hyper Text Markup Language",
+                b: "High Tech Modern Language",
+                c: "Home Tool Markup Language",
+                answer: "A"
+            },
+            {
+                question: "Which coding language is used to add colours, fonts, and layout to a webpage?",
+                a: "HTML",
+                b: "CSS",
+                c: "Python",
+                answer: "B"
+            },
+            {
+                question: "What is the 'brain' of a computer that processes instructions called?",
+                a: "RAM (Memory)",
+                b: "CPU (Central Processing Unit)",
+                c: "Hard Drive",
+                answer: "B"
+            },
+            {
+                question: "Which of these is a strong, safe password habit?",
+                a: "Using your pet's name and birthday",
+                b: "Using '12345678' so you don't forget it",
+                c: "Mixing uppercase letters, lowercase letters, numbers, and symbols",
+                answer: "C"
+            },
+            {
+                question: "What does a 'bug' mean in computer programming?",
+                a: "An insect stuck inside the keyboard",
+                b: "An error or mistake in the code that stops it working properly",
+                c: "A special bonus feature in a video game",
+                answer: "B"
+            }
+        ];
+
+        function get(x) {
+            return document.getElementById(x);
+        }
+
+        // Bonus Feature: Shuffle questions randomly
+        function shuffleQuestions() {
+            for (let i = questions.length - 1; i > 0; i--) {
+                let j = Math.floor(Math.random() * (i + 1));
+                let temp = questions[i];
+                questions[i] = questions[j];
+                questions[j] = temp;
+            }
+        }
+
+        // Bonus Feature: 15-second countdown timer per question
+        function startTimer() {
+            clearInterval(timer);
+            timeLeft = 15;
+            updateTimerDisplay();
+
+            timer = setInterval(function() {
+                timeLeft--;
+                updateTimerDisplay();
+
+                if (timeLeft <= 0) {
+                    clearInterval(timer);
+                    pos += 1;
+                    renderQuestion();
+                }
+            }, 1000);
+        }
+
+        function updateTimerDisplay() {
+            let timerEl = get("timer-text");
+            if (timerEl) {
+                timerEl.innerHTML = "⏱️ " + timeLeft + "s";
+                if (timeLeft <= 5) {
+                    timerEl.style.backgroundColor = "#ff5e7e";
+                    timerEl.style.color = "#ffffff";
+                }
+            }
+        }
+
+        function renderQuestion() {
+            let quiz = get("quiz");
+            clearInterval(timer);
+
+            // End of quiz results screen
+            if (pos >= questions.length) {
+                let percentage = Math.round((correct / questions.length) * 100);
+                let message = "";
+
+                if (percentage === 100) {
+                    message = "🏆 Perfect Score! You're a true Tech Genius!";
+                } else if (percentage >= 60) {
+                    message = "🌟 Awesome job! You know your tech stuff!";
+                } else {
+                    message = "💡 Good effort! Hit replay to beat your high score!";
+                }
+
+                quiz.innerHTML = `
+                    <div class="results-screen">
+                        <div class="trophy-badge">${percentage}%</div>
+                        <h2>Quiz Completed!</h2>
+                        <p class="score-text">You scored <strong>${correct}</strong> out of <strong>${questions.length}</strong> questions correct.</p>
+                        <p class="feedback-msg">${message}</p>
+                        <button onclick="restartQuiz()">🔄 Shuffle and Repeat</button>
+                    </div>
+                `;
+                return;
+            }
+
+            // Calculate progress bar width
+            let progressPercent = ((pos) / questions.length) * 100;
+
+            let question = questions[pos].question;
+            let choiceA = questions[pos].a;
+            let choiceB = questions[pos].b;
+            let choiceC = questions[pos].c;
+
+            quiz.innerHTML = `
+                <div class="quiz-top-bar">
+                    <span class="q-counter">Question ${pos + 1} of ${questions.length}</span>
+                    <span id="timer-text" class="timer-badge">⏱️ 15s</span>
+                </div>
+
+                <div class="progress-track">
+                    <div class="progress-fill" style="width: ${progressPercent}%;"></div>
+                </div>
+
+                <h2 class="question-text">${question}</h2>
+
+                <div class="options-list">
+                    <label class="option-card">
+                        <input type="radio" name="choices" value="A">
+                        <span>${choiceA}</span>
+                    </label>
+                    <label class="option-card">
+                        <input type="radio" name="choices" value="B">
+                        <span>${choiceB}</span>
+                    </label>
+                    <label class="option-card">
+                        <input type="radio" name="choices" value="C">
+                        <span>${choiceC}</span>
+                    </label>
+                </div>
+
+                <p id="warning-msg" class="warning-text"></p>
+                <button onclick="checkAnswer()">Submit Answer ➜</button>
+            `;
+
+            startTimer();
+        }
+
+        function checkAnswer() {
+            let choice = null;
+            let choices = document.getElementsByName("choices");
+            
+            for (let i = 0; i < choices.length; i++) {
+                if (choices[i].checked) {
+                    choice = choices[i].value;
+                }
+            }
+
+            // Bonus Feature: Require an answer before submitting
+            if (!choice) {
+                get("warning-msg").innerHTML = "⚠️ Please pick an answer before submitting!";
+                return;
+            }
+
+            clearInterval(timer);
+
+            if (choice === questions[pos].answer) {
+                correct += 1;
+            }
+
+            pos += 1;
+            renderQuestion();
+        }
+
+        function restartQuiz() {
+            pos = 0;
+            correct = 0;
+            shuffleQuestions();
+            renderQuestion();
+        }
+
+        window.addEventListener("load", function() {
+            shuffleQuestions();
+            renderQuestion();
+        });
+    </script>
+</body>
+</html>

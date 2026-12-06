@@ -1,0 +1,231 @@
+@charset "utf-8";
+/* CSS Document */
+
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Work+Sans:wght@400;500;600&display=swap');
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Work Sans', sans-serif;
+    background: linear-gradient(135deg, #2b1e4a 0%, #4b387a 50%, #26466d 100%);
+    color: #ffffff;
+    min-height: 100vh;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Header Decoration */
+.site-header {
+    text-align: center;
+    padding: 30px 20px 10px;
+}
+
+.site-header h1 {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 36px;
+    margin: 0 0 8px 0;
+    letter-spacing: 0.5px;
+    text-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+.site-header p {
+    margin: 0;
+    font-size: 16px;
+    color: #d6ccf0;
+}
+
+/* Main Quiz Card Container */
+.quiz-wrapper {
+    width: 100%;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+}
+
+#quiz {
+    background-color: #ffffff;
+    color: #222538;
+    width: 100%;
+    max-width: 540px;
+    padding: 32px;
+    border-radius: 20px;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+    border: 4px solid #9c84bc;
+}
+
+/* Top Bar: Question Counter & Timer */
+.quiz-top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+}
+
+.q-counter {
+    font-weight: 600;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: #6b5294;
+}
+
+.timer-badge {
+    background-color: #ebe4f7;
+    color: #4a356e;
+    font-weight: 600;
+    font-size: 14px;
+    padding: 6px 12px;
+    border-radius: 20px;
+    transition: all 0.3s ease;
+}
+
+/* Progress Bar */
+.progress-track {
+    width: 100%;
+    height: 8px;
+    background-color: #eceaf2;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 24px;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #8b6ec2, #58b4db);
+    border-radius: 10px;
+    transition: width 0.35s ease;
+}
+
+/* Question Heading */
+.question-text {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 22px;
+    line-height: 1.4;
+    margin: 0 0 22px 0;
+    color: #1f2233;
+}
+
+/* Radio Option Cards */
+.options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.option-card {
+    display: flex;
+    align-items: center;
+    background-color: #f6f4fa;
+    border: 2px solid #e2dcf0;
+    padding: 14px 18px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+.option-card:hover {
+    background-color: #ede7f8;
+    border-color: #8b6ec2;
+    transform: translateY(-2px);
+}
+
+.option-card input[type="radio"] {
+    accent-color: #6b5294;
+    width: 18px;
+    height: 18px;
+    margin-right: 14px;
+    cursor: pointer;
+}
+
+/* Validation Warning */
+.warning-text {
+    color: #d9385a;
+    font-size: 14px;
+    font-weight: 600;
+    margin: 14px 0 0 0;
+    min-height: 20px;
+    text-align: center;
+}
+
+/* Submit & Replay Button */
+button {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 19px;
+    background: linear-gradient(90deg, #58b4db, #459bc2);
+    color: #ffffff;
+    border: none;
+    padding: 14px 24px;
+    border-radius: 12px;
+    cursor: pointer;
+    margin-top: 16px;
+    width: 100%;
+    box-shadow: 0 6px 15px rgba(69, 155, 194, 0.35);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(69, 155, 194, 0.45);
+}
+
+button:active {
+    transform: scale(0.98);
+}
+
+/* End of Quiz Results Screen */
+.results-screen {
+    text-align: center;
+    padding: 10px 0;
+}
+
+.trophy-badge {
+    width: 90px;
+    height: 90px;
+    margin: 0 auto 18px;
+    background: linear-gradient(135deg, #8b6ec2, #58b4db);
+    color: #ffffff;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 26px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    box-shadow: 0 8px 20px rgba(139, 110, 194, 0.4);
+}
+
+.results-screen h2 {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 28px;
+    margin: 0 0 10px 0;
+}
+
+.score-text {
+    font-size: 18px;
+    color: #444963;
+    margin: 0 0 12px 0;
+}
+
+.feedback-msg {
+    font-size: 16px;
+    font-weight: 600;
+    color: #6b5294;
+    background-color: #f3effb;
+    padding: 12px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+/* Footer Decoration */
+.site-footer {
+    padding: 16px;
+    text-align: center;
+    font-size: 13px;
+    color: #b8add6;
+}
